@@ -1,0 +1,26 @@
+name: nexus-research
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-nexus-local}
+    volumes: ["nexus:/var/lib/postgresql/data"]
+    ports: ["127.0.0.1:55442:5432"]
+    healthcheck:
+      test: ["CMD","pg_isready","-U","postgres"]
+      interval: 2s
+      retries: 30
+  api:
+    build: .
+    ports: ["127.0.0.1:8240:8000"]
+    depends_on:
+      db:
+        condition: service_healthy
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    environment:
+      DB_HOST: db
+      DB_PASSWORD: ${DB_PASSWORD:-nexus-local}
+      OLLAMA: http://host.docker.internal:11434
+      MODEL: ${MODEL:-qwen2.5:3b}
+volumes:
+  nexus:
