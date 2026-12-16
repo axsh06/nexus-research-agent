@@ -1,10 +1,27 @@
-import hashlib, os, secrets
+import asyncio
+import hashlib
+import json
+import logging
+import os
+import secrets
+import time
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from pathlib import Path
+from threading import Lock
+from uuid import UUID, uuid4
+
+import httpx
 import psycopg
+from fastapi import Depends, FastAPI, HTTPException, Request, Response
+from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from psycopg.rows import dict_row
-from fastapi import FastAPI, Depends, Request, Response, HTTPException
+from psycopg.types.json import Jsonb
 from pydantic import BaseModel, Field
+
+from . import agent
 
 
 def db():
@@ -110,16 +127,6 @@ def logout(request: Request, response: Response):
     return {"ok": True}
 
 
-import time, json, logging, asyncio
-from uuid import UUID, uuid4
-from concurrent.futures import ThreadPoolExecutor
-from psycopg.types.json import Jsonb
-from fastapi.responses import StreamingResponse, JSONResponse
-from fastapi.staticfiles import StaticFiles
-from . import agent
-from collections import deque
-from threading import Lock
-
 pool = ThreadPoolExecutor(max_workers=2)
 base = "/api/v1/research"
 rate = deque()
@@ -200,11 +207,13 @@ def worker(uid, rid, rev):
                         "insert into passages values(%s,%s,%s::vector) on conflict do nothing",
                         (rid, claim["source"], str(v)),
                     )
-        except Exception:
+        except (httpx.HTTPError, ValueError, KeyError, psycopg.Error):
             state.setdefault("warnings", []).append("Semantic index unavailable")
         save("done")
-    except Exception as e:
-        logging.error("Research %s failed (%s)", rid, type(e).__name__)
+    except Exception as e:  # noqa: BLE001 - isolate failures at the background job boundary
+        logging.getLogger(__name__).error(
+            "Research %s failed (%s)", rid, type(e).__name__
+        )
         save("failed")
 
 
@@ -361,10 +370,15 @@ def chat(rid: UUID, q: Question, uid: int = Depends(user)):
     }
     state.update(agent.check(state))
     state.update(agent.write(state))
+    state.update(agent.review(state))
     return state
 
 
-api.mount("/nexus-research-agent",StaticFiles(directory=Path(__file__).resolve().parents[1]/"docs",html=True),name="assets")
+api.mount(
+    "/nexus-research-agent",
+    StaticFiles(directory=Path(__file__).resolve().parents[1] / "docs", html=True),
+    name="assets",
+)
 api.mount(
     "/",
     StaticFiles(directory=Path(__file__).resolve().parents[1] / "docs", html=True),

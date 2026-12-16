@@ -657,10 +657,11 @@ export default function Page() {
                 {current.status === "running" && <progress />}
                 <details>
                   <summary>
-                    {s.calls?.length || 0} {t("запросов", "queries", "сұрау")} ·{" "}
-                    {s.sources?.length || 0}{" "}
-                    {t("источников", "sources", "дереккөз")} · {s.tokens || 0}{" "}
-                    tokens
+                    {t("Запросы", "Queries", "Сұраулар")} ·{" "}
+                    {s.calls?.length || 0} /{" "}
+                    {t("Источники", "Sources", "Дереккөздер")} ·{" "}
+                    {s.sources?.length || 0}
+                    {!browser && " / Tokens · " + (s.tokens || 0)}
                   </summary>
                   {s.queries.map((q) => (
                     <p key={q}>{q}</p>
@@ -708,12 +709,15 @@ export default function Page() {
                     {s.summary && (
                       <>
                         <h3>
-                          {t(
-                            "Выводы модели",
-                            "Model synthesis",
-                            "Модель қорытындысы",
-                          )}
+                          {t("Черновик AI-обзора", "AI draft", "AI жобасы")}
                         </h3>
+                        <small>
+                          {t(
+                            "Возможны ошибки. Сверьте выводы с цитатами ниже.",
+                            "May contain errors. Check the claims against the excerpts below.",
+                            "Қателер болуы мүмкін. Қорытындыны дәйексөздермен салыстырыңыз.",
+                          )}
+                        </small>
                         <p className="pre">{s.summary}</p>
                       </>
                     )}
@@ -838,8 +842,13 @@ export default function Page() {
                       ),
                     ],
                     [
-                      "Tokens",
-                      runs.reduce((n, r) => n + (r.state.tokens || 0), 0),
+                      browser ? t("Запросы", "Queries", "Сұраулар") : "Tokens",
+                      browser
+                        ? runs.reduce(
+                            (n, r) => n + (r.state.calls?.length || 0),
+                            0,
+                          )
+                        : runs.reduce((n, r) => n + (r.state.tokens || 0), 0),
                     ],
                   ].map(([k, v]) => (
                     <div key={k} className="card">

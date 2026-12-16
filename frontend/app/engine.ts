@@ -200,7 +200,7 @@ export function markdown(s: State) {
     "# " +
     s.topic +
     "\n\n" +
-    (s.summary || "") +
+    (s.summary ? "## AI draft · verify against sources\n\n" + s.summary : "") +
     "\n\n" +
     s.claims
       ?.map((x) => {

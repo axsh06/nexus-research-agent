@@ -1,0 +1,32 @@
+[
+  {
+    "method": "direct",
+    "seconds": 1.29,
+    "tokens": 77,
+    "sources": 0,
+    "quotes": 0,
+    "generated": true
+  },
+  {
+    "method": "single",
+    "seconds": 8.5,
+    "tokens": 967,
+    "sources": 5,
+    "quotes": 5,
+    "generated": false,
+    "warnings": [
+      "Review excluded one or more findings"
+    ]
+  },
+  {
+    "method": "workflow",
+    "seconds": 15.44,
+    "tokens": 1204,
+    "sources": 11,
+    "quotes": 11,
+    "generated": false,
+    "warnings": [
+      "Review excluded one or more findings"
+    ]
+  }
+]

@@ -1,0 +1,257 @@
+{
+  "tasks": 50,
+  "available": 49,
+  "extracted": 48,
+  "items": [
+    {
+      "title": "Solar energy",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Wind power",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Hydropower",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Geothermal energy",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Nuclear power",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Hydrogen",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Lithium",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Graphene",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Electric vehicle",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Battery",
+      "available": true,
+      "exact_quote": false
+    },
+    {
+      "title": "Machine learning",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Neural network",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Deep learning",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Artificial intelligence",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Computer vision",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Natural language processing",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Reinforcement learning",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Transformer (deep learning architecture)",
+      "available": false,
+      "exact_quote": false
+    },
+    {
+      "title": "Large language model",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Information retrieval",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Asteroid",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Black hole",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Neutron star",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Earth",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Venus",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Mars",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Saturn",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Jupiter",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Milky Way",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Galaxy",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Ocean",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Glacier",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Volcano",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Earthquake",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Desert",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Rainforest",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Lake",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "River",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Mountain",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Plate tectonics",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Python (programming language)",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "JavaScript",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "TypeScript",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "PostgreSQL",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Database",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Operating system",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Compiler",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Algorithm",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Data structure",
+      "available": true,
+      "exact_quote": true
+    },
+    {
+      "title": "Computer network",
+      "available": true,
+      "exact_quote": true
+    }
+  ]
+}
