@@ -364,6 +364,7 @@ def chat(rid: UUID, q: Question, uid: int = Depends(user)):
     return state
 
 
+api.mount("/nexus-research-agent",StaticFiles(directory=Path(__file__).resolve().parents[1]/"docs",html=True),name="assets")
 api.mount(
     "/",
     StaticFiles(directory=Path(__file__).resolve().parents[1] / "docs", html=True),
